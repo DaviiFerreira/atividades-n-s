@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Enviar Pergunta e Respostas</title>
+</head>
+
+<body>
+
+  <h2>Formulário de Pergunta e Respostas</h2>
+
+  <form id="formPergunta" onsubmit="enviar(event)">
+    <label>Pergunta:<br />
+      <input type="text" id="pergunta" required style="width: 300px;" />
+    </label>
+    <br /><br />
+
+    <label>Resposta 1:<br />
+      <input type="text" id="resposta1" required />
+    </label><br />
+
+    <label>Resposta 2:<br />
+      <input type="text" id="resposta2" required />
+    </label><br />
+
+    <label>Resposta 3:<br />
+      <input type="text" id="resposta3" required />
+    </label><br />
+
+    <label>Resposta 4:<br />
+      <input type="text" id="resposta4" required />
+    </label><br />
+
+    <label>Resposta 5:<br />
+      <input type="text" id="resposta5" required />
+    </label><br /><br />
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    async function enviar(event) {
+      event.preventDefault();
+
+      const pergunta = document.getElementById('pergunta').value;
+      const respostas = [
+        document.getElementById('resposta1').value,
+        document.getElementById('resposta2').value,
+        document.getElementById('resposta3').value,
+        document.getElementById('resposta4').value,
+        document.getElementById('resposta5').value,
+      ];
+
+      const payload = {
+        "pergunta": pergunta
+        //respostas: respostas
+      };
+
+      try {
+        /*fetch('http://200.135.69.71:5001/pergunta', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    "pergunta": "a"
+  })
+})
+.then(response => response.json())
+.then(data => console.log(data))
+.catch(error => console.error(error));
+*/
+        const response = await fetch('http://200.135.68.128:5001/pergunta', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          document.getElementById('status').innerText = 'Resposta do servidor: ' + JSON.stringify(data);
+        } else {
+          document.getElementById('status').innerText = 'Erro na requisição: ' + response.status;
+        }
+      } catch (error) {
+        document.getElementById('status').innerText = 'Erro: ' + error.message;
+      }
+    }
+  </script>
+
+</body>
+
+</html>
